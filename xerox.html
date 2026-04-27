@@ -1,0 +1,271 @@
+from textwrap import dedent
+html = dedent('''
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xerox Print Assistant</title>
+  <style>
+    :root{
+      --bg1:#0f172a; --bg2:#1e293b; --card:#ffffff; --muted:#64748b;
+      --bot:#e8f5e9; --user:#e3f2fd; --accent:#2563eb; --accent2:#16a34a;
+      --warn:#f59e0b; --line:#e5e7eb;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; font-family:Inter,Segoe UI,Arial,sans-serif;
+      background:linear-gradient(135deg,var(--bg1),#111827 45%, #1d4ed8 120%);
+      display:flex; align-items:center; justify-content:center; padding:20px; color:#0f172a;
+    }
+    .shell{
+      width:100%; max-width:980px; background:rgba(255,255,255,.08); backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,.18); border-radius:24px; padding:18px; box-shadow:0 25px 60px rgba(0,0,0,.35);
+    }
+    .header{
+      display:flex; gap:16px; align-items:center; justify-content:space-between; padding:14px 16px; color:#fff;
+    }
+    .brand{display:flex; gap:14px; align-items:center}
+    .logo{
+      width:54px; height:54px; border-radius:16px; background:linear-gradient(135deg,#22c55e,#3b82f6);
+      display:grid; place-items:center; color:#fff; font-size:26px; box-shadow:0 8px 20px rgba(0,0,0,.2)
+    }
+    .title{font-size:22px; font-weight:800; line-height:1.1}
+    .subtitle{font-size:13px; color:rgba(255,255,255,.75); margin-top:4px}
+    .chiprow{display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end}
+    .chip{background:rgba(255,255,255,.12); color:#fff; padding:8px 12px; border-radius:999px; font-size:12px}
+    .grid{display:grid; grid-template-columns: 1.2fr .8fr; gap:16px; margin-top:12px}
+    .panel{
+      background:var(--card); border-radius:20px; overflow:hidden; border:1px solid rgba(255,255,255,.14);
+    }
+    .panelhead{padding:14px 16px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center}
+    .panelhead h3{margin:0; font-size:16px}
+    .panelhead small{color:var(--muted)}
+    .msgs{height:520px; overflow:auto; padding:18px; background:linear-gradient(180deg,#f8fbff,#f7f7fb)}
+    .msg{max-width:82%; padding:12px 14px; border-radius:16px; margin:10px 0; line-height:1.5; font-size:14px; white-space:pre-wrap;}
+    .bot{background:var(--bot); border:1px solid #cdeccd; margin-right:auto}
+    .user{background:var(--user); border:1px solid #cfe3f8; margin-left:auto}
+    .meta{font-size:11px; color:var(--muted); margin-top:6px}
+    .footer{padding:14px; border-top:1px solid var(--line); background:#fff}
+    .inputrow{display:flex; gap:10px}
+    input{
+      flex:1; padding:14px 16px; border:1px solid #cbd5e1; border-radius:14px; outline:none; font-size:15px;
+    }
+    input:focus{border-color:var(--accent); box-shadow:0 0 0 4px rgba(37,99,235,.12)}
+    button{
+      padding:14px 18px; border:none; border-radius:14px; font-weight:700; color:#fff; background:linear-gradient(135deg,var(--accent),#1d4ed8); cursor:pointer;
+    }
+    button:active{transform:translateY(1px)}
+    .side{padding:16px}
+    .card{background:#fff;border:1px solid var(--line); border-radius:18px; padding:14px; margin-bottom:12px}
+    .card h4{margin:0 0 10px 0; font-size:14px}
+    .step{display:flex; align-items:flex-start; gap:10px; padding:10px 0; border-bottom:1px dashed #e5e7eb}
+    .step:last-child{border-bottom:none}
+    .num{width:24px; height:24px; border-radius:50%; background:linear-gradient(135deg,#22c55e,#16a34a); color:#fff; display:grid; place-items:center; font-size:12px; font-weight:800; flex:0 0 24px}
+    .k{color:var(--muted); font-size:12px; margin-top:2px}
+    .preview{background:linear-gradient(135deg,#eff6ff,#f0fdf4); border:1px solid #dbeafe; border-radius:16px; padding:14px}
+    .preview .row{display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid rgba(0,0,0,.06)}
+    .preview .row:last-child{border-bottom:none}
+    .badge{display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700}
+    .b1{background:#dcfce7; color:#166534}.b2{background:#dbeafe; color:#1d4ed8}.b3{background:#fef3c7; color:#92400e}
+    .quick{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+    .qbtn{background:#fff;border:1px solid #dbe4f0;color:#334155;padding:8px 10px;border-radius:999px;font-size:12px;cursor:pointer}
+    @media (max-width: 860px){ .grid{grid-template-columns:1fr} .msgs{height:430px} }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="header">
+      <div class="brand">
+        <div class="logo">🖨️</div>
+        <div>
+          <div class="title">Xerox Print Assistant</div>
+          <div class="subtitle">Phone check → print details → payment → handover</div>
+        </div>
+      </div>
+      <div class="chiprow">
+        <div class="chip">One-by-one flow</div>
+        <div class="chip">Phone validation</div>
+        <div class="chip">Payment gateway</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="panelhead">
+          <div>
+            <h3>Chat Interface</h3>
+            <small>Reply step by step for smooth order processing</small>
+          </div>
+          <div class="badge b2" id="stateBadge">Waiting phone</div>
+        </div>
+        <div class="msgs" id="msgs"></div>
+        <div class="footer">
+          <div class="inputrow">
+            <input id="inp" placeholder="Type here..." onkeydown="if(event.key==='Enter') send()" />
+            <button onclick="send()">Send</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="card">
+          <h4>Order Steps</h4>
+          <div class="step"><div class="num">1</div><div><b>Phone</b><div class="k">Enter 10-digit number</div></div></div>
+          <div class="step"><div class="num">2</div><div><b>Sided</b><div class="k">One-sided or double-sided</div></div></div>
+          <div class="step"><div class="num">3</div><div><b>Color</b><div class="k">B/W or color</div></div></div>
+          <div class="step"><div class="num">4</div><div><b>Paper size</b><div class="k">A1 / A2 / A3 / A4</div></div></div>
+          <div class="step"><div class="num">5</div><div><b>Pages</b><div class="k">Enter page count</div></div></div>
+          <div class="step"><div class="num">6</div><div><b>Payment</b><div class="k">UPI or cash</div></div></div>
+        </div>
+
+        <div class="card">
+          <h4>Live Order Preview</h4>
+          <div class="preview" id="preview">
+            <div class="row"><span>Phone</span><b>-</b></div>
+            <div class="row"><span>Sided</span><b>-</b></div>
+            <div class="row"><span>Color</span><b>-</b></div>
+            <div class="row"><span>Size</span><b>-</b></div>
+            <div class="row"><span>Pages</span><b>-</b></div>
+            <div class="row"><span>Total</span><b>-</b></div>
+          </div>
+          <div class="quick">
+            <button class="qbtn" onclick="fill('9876543210')">9876543210</button>
+            <button class="qbtn" onclick="fill('double')">double</button>
+            <button class="qbtn" onclick="fill('one')">one</button>
+            <button class="qbtn" onclick="fill('color')">color</button>
+            <button class="qbtn" onclick="fill('bw')">bw</button>
+            <button class="qbtn" onclick="fill('A4')">A4</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+let state = 'phone';
+let phone = '';
+let order = { phone:'-', sided:'-', color:'-', size:'-', pages:'-', total:'-' };
+let db = JSON.parse(localStorage.getItem('xerox_db') || '{}');
+
+function add(text, cls){
+  const d = document.createElement('div');
+  d.className = 'msg ' + cls;
+  d.textContent = text;
+  document.getElementById('msgs').appendChild(d);
+  document.getElementById('msgs').scrollTop = 999999;
+}
+function save(){ localStorage.setItem('xerox_db', JSON.stringify(db)); }
+function badge(text, cls){
+  const b = document.getElementById('stateBadge');
+  b.textContent = text;
+  b.className = 'badge ' + cls;
+}
+function renderPreview(){
+  document.getElementById('preview').innerHTML = `
+    <div class="row"><span>Phone</span><b>${order.phone}</b></div>
+    <div class="row"><span>Sided</span><b>${order.sided}</b></div>
+    <div class="row"><span>Color</span><b>${order.color}</b></div>
+    <div class="row"><span>Size</span><b>${order.size}</b></div>
+    <div class="row"><span>Pages</span><b>${order.pages}</b></div>
+    <div class="row"><span>Total</span><b>${order.total}</b></div>`;
+}
+function calc(o){
+  let p = o.color === 'color' ? 10 : 2;
+  if (o.size === 'A3') p *= 1.5;
+  if (o.size === 'A2') p *= 2.5;
+  if (o.size === 'A1') p *= 4;
+  if (o.sided === 'double') p *= 1.6;
+  return Math.round(p * o.pages);
+}
+function reply(t){
+  t = t.trim().toLowerCase();
+
+  if(state === 'phone'){
+    const m = t.match(/^\d{10}$/);
+    if(!m) return 'Please enter only a 10-digit phone number.';
+    phone = m[0];
+    order.phone = phone;
+    if(!db[phone]) db[phone] = { orders:0, total:0 };
+    save();
+    state = 'sided';
+    badge('Step 2: sided', 'b3');
+    renderPreview();
+    return `Phone saved: ${phone}\nNow choose: one-sided or double-sided.`;
+  }
+
+  if(state === 'sided'){
+    if(t.includes('double')) order.sided = 'double';
+    else if(t.includes('one') || t.includes('single')) order.sided = 'one';
+    else return 'Please reply with one-sided or double-sided.';
+    state = 'color';
+    badge('Step 3: color', 'b3');
+    renderPreview();
+    return `Sided selected: ${order.sided}\nNow choose: bw or color.`;
+  }
+
+  if(state === 'color'){
+    if(t.includes('color')) order.color = 'color';
+    else if(t.includes('bw') || t.includes('black') || t.includes('white')) order.color = 'bw';
+    else return 'Please reply with bw or color.';
+    state = 'size';
+    badge('Step 4: size', 'b3');
+    renderPreview();
+    return `Color selected: ${order.color}\nNow choose paper size: A1, A2, A3, or A4.`;
+  }
+
+  if(state === 'size'){
+    const m = t.match(/\b(a1|a2|a3|a4)\b/i);
+    if(!m) return 'Please reply with A1, A2, A3, or A4.';
+    order.size = m[1].toUpperCase();
+    state = 'pages';
+    badge('Step 5: pages', 'b3');
+    renderPreview();
+    return `Size selected: ${order.size}\nNow enter page count. Example: 100`;
+  }
+
+  if(state === 'pages'){
+    const m = t.match(/\b\d+\b/);
+    if(!m) return 'Please enter the page count as a number.';
+    order.pages = parseInt(m[0]);
+    order.total = calc(order);
+    state = 'payment';
+    badge('Step 6: payment', 'b3');
+    renderPreview();
+    return `Pages received: ${order.pages}\nEstimated total: ₹${order.total}\nNow type payment method: upi or cash.`;
+  }
+
+  if(state === 'payment'){
+    if(!(t.includes('upi') || t.includes('cash'))) return 'Please type upi or cash.';
+    const method = t.includes('upi') ? 'UPI' : 'Cash';
+    const job = 'XP' + Date.now().toString().slice(-6);
+    db[phone].orders += 1;
+    db[phone].total += order.total;
+    save();
+    state = 'done';
+    badge('Completed', 'b1');
+    renderPreview();
+    return `✅ Order confirmed\nJob ID: ${job}\nPhone: ${phone}\nSided: ${order.sided}\nColor: ${order.color}\nSize: ${order.size}\nPages: ${order.pages}\nTotal: ₹${order.total}\nPayment: ${method}\n\nPlease hand over the print to the customer.`;
+  }
+
+  return 'Order completed. Refresh to start a new one.';
+}
+function send(){
+  const i = document.getElementById('inp');
+  const v = i.value.trim();
+  if(!v) return;
+  add('You: ' + v, 'user');
+  i.value = '';
+  setTimeout(() => add('Bot: ' + reply(v), 'bot'), 200);
+}
+function fill(v){ document.getElementById('inp').value = v; document.getElementById('inp').focus(); }
+add('Bot: Welcome to Xerox Print Assistant. Enter phone number first.', 'bot');
+badge('Waiting phone', 'b2');
+renderPreview();
+</script>
+</body>
+</html>
+''')
+with open('/tmp/xerox_bot.html','w',encoding='utf-8') as f:
+    f.write(html)
+print('saved /tmp/xerox_bot.html', len(html))

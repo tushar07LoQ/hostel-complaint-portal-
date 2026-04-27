@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hostel Complaint Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Hostel Complaint Portal</h1>
+    <p class="subtitle">Submit and track hostel complaints online</p>
+
+    <div class="card">
+      <h2>Register Complaint</h2>
+      <form id="complaintForm">
+        <input type="text" id="studentName" placeholder="Student Name" required />
+        <input type="text" id="roomNo" placeholder="Room Number" required />
+
+        <select id="category" required>
+          <option value="">Select Category</option>
+          <option value="Water">Water</option>
+          <option value="Electricity">Electricity</option>
+          <option value="Cleaning">Cleaning</option>
+          <option value="WiFi">WiFi</option>
+          <option value="Furniture">Furniture</option>
+        </select>
+
+        <select id="urgency" required>
+          <option value="">Select Urgency</option>
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+
+        <textarea id="description" placeholder="Describe the complaint" required></textarea>
+        <button type="submit">Submit Complaint</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Complaint List</h2>
+      <div id="complaintList"></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
